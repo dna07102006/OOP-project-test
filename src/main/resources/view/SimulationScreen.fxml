@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.SimulationScreenController" prefWidth="1200" prefHeight="800">
+    <top>
+        <HBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #f0f0f0;">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+            </padding>
+            <Button text="Back to Menu" onAction="#goBackToMenu"/>
+            <Button text="Play" onAction="#playSimulation"/>
+            <Button text="Pause" onAction="#pauseSimulation"/>
+            <Label text="Speed (ms/tick):"/>
+            <Slider fx:id="speedSlider" min="10" max="1000" value="100" showTickLabels="true" showTickMarks="true"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <!-- The canvas will be sized based on the grid in the controller -->
+        <Canvas fx:id="gridCanvas" width="600" height="600" />
+    </center>
+    
+    <right>
+        <VBox spacing="10" prefWidth="350" style="-fx-background-color: #ffffff;">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+            </padding>
+            <LineChart fx:id="populationChart" prefHeight="350" title="Population" createSymbols="false" animated="false">
+              <xAxis>
+                <NumberAxis fx:id="xAxis" label="Ticks" autoRanging="false" lowerBound="0" upperBound="100" tickUnit="10"/>
+              </xAxis>
+              <yAxis>
+                <NumberAxis label="Count" autoRanging="true"/>
+              </yAxis>
+            </LineChart>
+            
+            <LineChart fx:id="energyChart" prefHeight="350" title="Energy Flow" createSymbols="false" animated="false">
+              <xAxis>
+                <NumberAxis fx:id="energyXAxis" label="Ticks" autoRanging="false" lowerBound="0" upperBound="100" tickUnit="10"/>
+              </xAxis>
+              <yAxis>
+                <NumberAxis label="Total Energy" autoRanging="true"/>
+              </yAxis>
+            </LineChart>
+        </VBox>
+    </right>
+</BorderPane>

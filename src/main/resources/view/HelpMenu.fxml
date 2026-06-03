@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="10.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.HelpMenuController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="Help &amp; Rules" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    
+    <TextArea fx:id="rulesText" editable="false" wrapText="true" prefHeight="300" prefWidth="400" />
+    
+    <Button text="Close" onAction="#closeHelp"/>
+</VBox>

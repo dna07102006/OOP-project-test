@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Ecosystem {
     private final Grid grid;
@@ -11,8 +12,8 @@ public class Ecosystem {
 
     public Ecosystem(SimulationConfig config) {
         this.config = config;
-        this.grid = new Grid(800, 600); // Assuming standard dimensions for now, or could be in config
-        this.organisms = new ArrayList<>();
+        this.grid = new Grid(30, 30); // Smaller grid for larger cells
+        this.organisms = new CopyOnWriteArrayList<>();
         this.tickCount = 0;
     }
 
@@ -29,12 +30,15 @@ public class Ecosystem {
             if (org.isAlive() && org.getReproductionStrategy() != null && org.getReproductionStrategy().canReproduce()) {
                 java.util.List<Cell> emptyCells = grid.getAdjacentCells(org.getPosition())
                         .stream().filter(Cell::isEmpty).toList();
+                        
+                Position targetPos = null;
                 if (!emptyCells.isEmpty()) {
-                    Cell target = emptyCells.get(0);
-                    Organism offspring = org.getReproductionStrategy().reproduce(target.getPosition());
-                    if (offspring != null) {
-                        addOrganism(offspring);
-                    }
+                    targetPos = emptyCells.get(0).getPosition();
+                }
+                
+                Organism offspring = org.getReproductionStrategy().reproduce(targetPos);
+                if (offspring != null) {
+                    addOrganism(offspring);
                 }
             }
         }
@@ -63,6 +67,10 @@ public class Ecosystem {
         return config;
     }
 
+    public List<Organism> getOrganisms() {
+        return organisms;
+    }
+
     public void addOrganism(Organism organism) {
         organisms.add(organism);
         Cell cell = grid.getCell(organism.getPosition());
@@ -80,7 +88,13 @@ public class Ecosystem {
     }
 
     public void loadScenario(Scenario scenario) {
-        // To be implemented
+        for(Organism org : organisms) {
+            Cell cell = grid.getCell(org.getPosition());
+            if (cell != null) cell.removeOrganism(org);
+        }
+        organisms.clear();
+        tickCount = 0;
+        scenario.setup(this);
     }
 
     public int getPopulationCount(TrophicLevel level) {

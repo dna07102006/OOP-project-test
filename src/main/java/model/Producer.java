@@ -8,11 +8,14 @@ public class Producer extends Organism implements Edible {
         super(position, config.getCarryingCapacity() * 0.5, config.getCarryingCapacity());
         this.photosynthesisRate = config.getPhotosynthesisRate();
         this.config = config;
-        setReproductionStrategy(new Spawn(this));
+        setReproductionStrategy(new ScatteredSpawn(this));
     }
 
     @Override
     public void act(Ecosystem eco) {
+        if (getReproductionStrategy() instanceof ScatteredSpawn) {
+            ((ScatteredSpawn) getReproductionStrategy()).setGrid(eco.getGrid());
+        }
         photosynthesize();
     }
 
