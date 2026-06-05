@@ -1,19 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Button?>
 <?import javafx.geometry.Insets?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainMenuController" prefWidth="600" prefHeight="400">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<!-- Main menu: title, scenario choices, help and quit. -->
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="view.MainMenuController"
+           stylesheets="@app.css"
+           styleClass="screen-root"
+           prefWidth="1200" prefHeight="800">
 
-    <Label text="Ecosystem Simulation" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-    
-    <Button text="Extinction Scenario" onAction="#startExtinction" minWidth="200"/>
-    <Button text="Overpopulation Scenario" onAction="#startOverpopulation" minWidth="200"/>
-    <Button text="Balanced Scenario" onAction="#startBalanced" minWidth="200"/>
-    <Button text="Help" onAction="#openHelp" minWidth="200"/>
-    <Button text="Quit" onAction="#quit" minWidth="200"/>
-</VBox>
+    <VBox alignment="CENTER" spacing="14.0" maxWidth="420" styleClass="menu-card">
+        <padding>
+            <Insets top="40" right="48" bottom="40" left="48"/>
+        </padding>
+
+        <Label text="Ecosystem" styleClass="app-title"/>
+        <Label text="S I M U L A T I O N" styleClass="app-subtitle"/>
+
+        <Region prefHeight="10"/>
+
+        <Label text="Choose a scenario" styleClass="section-label"/>
+
+        <Button text="Extinction Scenario" onAction="#startExtinction"
+                maxWidth="Infinity" styleClass="menu-button,primary"/>
+        <Button text="Overpopulation Scenario" onAction="#startOverpopulation"
+                maxWidth="Infinity" styleClass="menu-button,primary"/>
+        <Button text="Balanced Scenario" onAction="#startBalanced"
+                maxWidth="Infinity" styleClass="menu-button,primary"/>
+
+        <Region prefHeight="8"/>
+
+        <Button text="Help &amp; Rules" onAction="#openHelp"
+                maxWidth="Infinity" styleClass="menu-button"/>
+        <Button text="Quit" onAction="#quit"
+                maxWidth="Infinity" styleClass="menu-button,ghost"/>
+    </VBox>
+</StackPane>

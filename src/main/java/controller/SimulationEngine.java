@@ -1,4 +1,4 @@
-package controller;
+/*package controller;
 
 import model.Ecosystem;
 import model.SimulationConfig;
@@ -89,5 +89,49 @@ public class SimulationEngine {
 
     public boolean isRunning() {
         return isRunning;
+    }
+}*/
+
+package controller;
+
+import model.Ecosystem;
+import model.SimulationConfig;
+
+public class SimulationEngine {
+    private static SimulationEngine instance;
+    private Ecosystem ecosystem;
+    private SimulationConfig config;
+
+    // Singleton Pattern
+    private SimulationEngine() {}
+
+    public static SimulationEngine getInstance() {
+        if (instance == null) {
+            instance = new SimulationEngine();
+        }
+        return instance;
+    }
+
+    public void setEcosystem(Ecosystem ecosystem) {
+        this.ecosystem = ecosystem;
+    }
+
+    public Ecosystem getEcosystem() {
+        return ecosystem;
+    }
+
+    public void setConfig(SimulationConfig config) {
+        this.config = config;
+    }
+    
+    public SimulationConfig getConfig() {
+        return config;
+    }
+
+    // Hàm step giờ đây hoàn toàn tự do, UI gọi là chạy!
+    public void step() {
+        if (ecosystem != null) {
+            ecosystem.tick();
+        }
     }
 }

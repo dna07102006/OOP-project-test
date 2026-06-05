@@ -1,0 +1,212 @@
+/* =====================================================================
+   Ecosystem Simulation — shared stylesheet
+   A calm, modern dark-green theme used across every screen and dialog.
+   ===================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- Generic screen background (deep forest gradient) ---- */
+.screen-root {
+    -fx-background-color: linear-gradient(to bottom right, #0b1512, #132722, #0b1512);
+}
+
+/* =====================================================================
+   Main menu
+   ===================================================================== */
+.menu-card {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: rgba(72, 199, 116, 0.25);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 28, 0.2, 0, 10);
+}
+
+.app-title {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #eafff3;
+}
+
+.app-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #48c774;
+    -fx-padding: 0 0 4 0;
+}
+
+.section-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8aa79c;
+    -fx-padding: 6 0 2 0;
+}
+
+/* =====================================================================
+   Buttons
+   ===================================================================== */
+.menu-button, .tool-button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-size: 14px;
+    -fx-padding: 11 18 11 18;
+    -fx-cursor: hand;
+    -fx-text-fill: #eafff3;
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-border-color: rgba(255,255,255,0.12);
+    -fx-border-width: 1;
+}
+
+.menu-button:hover, .tool-button:hover {
+    -fx-background-color: rgba(255,255,255,0.12);
+}
+
+/* Primary (accent) buttons */
+.primary {
+    -fx-background-color: linear-gradient(to bottom, #48c774, #36a35e);
+    -fx-text-fill: #06140d;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+.primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #54d684, #3cb368);
+}
+
+/* Subtle / ghost buttons */
+.ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c7d8d0;
+}
+.ghost:hover {
+    -fx-background-color: rgba(255,255,255,0.08);
+}
+
+/* =====================================================================
+   Help screen
+   ===================================================================== */
+.page-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #eafff3;
+}
+.page-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #8aa79c;
+}
+
+.help-text {
+    -fx-font-family: "Consolas", "Menlo", "Courier New", monospace;
+    -fx-font-size: 14px;
+    -fx-control-inner-background: rgba(255,255,255,0.04);
+    -fx-text-fill: #d6e6df;
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(72,199,116,0.2);
+}
+.help-text .content { -fx-background-color: transparent; }
+.help-text .scroll-pane { -fx-background-color: transparent; }
+.help-text .scroll-pane .viewport { -fx-background-color: transparent; }
+
+/* =====================================================================
+   Simulation screen
+   ===================================================================== */
+.toolbar {
+    -fx-background-color: rgba(6, 18, 13, 0.85);
+    -fx-border-color: transparent transparent rgba(72,199,116,0.2) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.tool-label {
+    -fx-text-fill: #c7d8d0;
+    -fx-font-size: 13px;
+}
+
+.canvas-stage {
+    -fx-background-color: transparent;
+}
+
+.chart-panel {
+    -fx-background-color: rgba(6, 18, 13, 0.6);
+    -fx-border-color: rgba(72,199,116,0.2) transparent transparent transparent;
+    -fx-border-width: 0;
+}
+.panel-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #eafff3;
+}
+
+/* Charts: keep them legible on the dark background */
+.chart { -fx-background-color: rgba(255,255,255,0.03); -fx-background-radius: 12; -fx-padding: 8; }
+.chart-title { -fx-text-fill: #eafff3; -fx-font-weight: bold; }
+.axis { -fx-tick-label-fill: #9bb3aa; }
+.axis-label { -fx-text-fill: #c7d8d0; }
+.chart-legend { -fx-background-color: transparent; -fx-text-fill: #c7d8d0; }
+.chart-plot-background { -fx-background-color: rgba(0,0,0,0.18); }
+.chart-vertical-grid-lines { -fx-stroke: rgba(255,255,255,0.06); }
+.chart-horizontal-grid-lines { -fx-stroke: rgba(255,255,255,0.06); }
+
+/* Series colours match the canvas legend: producers/herbivores/carnivores */
+.default-color0.chart-series-line { -fx-stroke: #48c774; }
+.default-color1.chart-series-line { -fx-stroke: #3e8ed0; }
+.default-color2.chart-series-line { -fx-stroke: #f14668; }
+
+/* =====================================================================
+   Custom quit dialog
+   ===================================================================== */
+.dialog-backdrop {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-radius: 14;
+}
+.dialog-card {
+    -fx-background-color: #15241e;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(72,199,116,0.3);
+    -fx-border-width: 1;
+    -fx-min-width: 380;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 30, 0.25, 0, 12);
+}
+.dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #eafff3;
+}
+.dialog-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #b9ccc3;
+}
+.dialog-button {
+    -fx-background-radius: 9;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+.dialog-button-secondary {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: #eafff3;
+}
+.dialog-button-secondary:hover { -fx-background-color: rgba(255,255,255,0.16); }
+.dialog-button-danger {
+    -fx-background-color: #f14668;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.dialog-button-danger:hover { -fx-background-color: #ff5a7a; }
+
+/* ---- Simulation canvas frame + colour legend ---- */
+.canvas-frame {
+    -fx-background-color: #0f1a17;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(72,199,116,0.25);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 22, 0.15, 0, 8);
+}
+.legend { -fx-padding: 4 0 0 0; }
+.legend-dot {
+    -fx-min-width: 12; -fx-min-height: 12;
+    -fx-max-width: 12; -fx-max-height: 12;
+    -fx-background-radius: 6;
+}
+.legend-label { -fx-text-fill: #c7d8d0; -fx-font-size: 13px; }

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.SimulationScreenController"
+            stylesheets="@app.css"
+            styleClass="screen-root"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- ============================ TOOLBAR ============================ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="toolbar">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <Button text="◄ Back to Menu" onAction="#goBackToMenu"
+                    styleClass="tool-button,ghost"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Button text="▶ Play" onAction="#playSimulation"
+                    styleClass="tool-button,primary"/>
+            <Button text="❚❚ Pause" onAction="#pauseSimulation"
+                    styleClass="tool-button"/>
+
+            <!-- Push the speed control to the far right. -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Speed (ms/tick)" styleClass="tool-label"/>
+            <Slider fx:id="speedSlider" min="10" max="1000" value="100"
+                    prefWidth="240"
+                    showTickLabels="true" showTickMarks="true"
+                    majorTickUnit="250" minorTickCount="4" blockIncrement="10"/>
+        </HBox>
+    </top>
+
+    <!-- ======================= WORLD (CANVAS) ========================= -->
+    <center>
+        <VBox alignment="CENTER" spacing="12" styleClass="canvas-stage">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- StackPane keeps the fixed-size canvas centred as the window grows. -->
+            <StackPane VBox.vgrow="ALWAYS" styleClass="canvas-frame">
+                <Canvas fx:id="gridCanvas" width="640" height="640"/>
+            </StackPane>
+
+            <!-- Colour legend matching the dots drawn on the canvas. -->
+            <HBox alignment="CENTER" spacing="22" styleClass="legend">
+                <HBox alignment="CENTER" spacing="7">
+                    <Region styleClass="legend-dot" style="-fx-background-color:#48c774;"/>
+                    <Label text="Producers" styleClass="legend-label"/>
+                </HBox>
+                <HBox alignment="CENTER" spacing="7">
+                    <Region styleClass="legend-dot" style="-fx-background-color:#3e8ed0;"/>
+                    <Label text="Herbivores" styleClass="legend-label"/>
+                </HBox>
+                <HBox alignment="CENTER" spacing="7">
+                    <Region styleClass="legend-dot" style="-fx-background-color:#f14668;"/>
+                    <Label text="Carnivores" styleClass="legend-label"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- ======================== LIVE CHARTS =========================== -->
+    <right>
+        <VBox spacing="14" prefWidth="390" styleClass="chart-panel">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <Label text="Live Statistics" styleClass="panel-title"/>
+
+            <LineChart fx:id="populationChart" title="Population"
+                       createSymbols="false" animated="false"
+                       legendVisible="true" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <NumberAxis fx:id="xAxis" label="Ticks" autoRanging="false"
+                                lowerBound="0" upperBound="100" tickUnit="20"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Count" autoRanging="true"/>
+                </yAxis>
+            </LineChart>
+
+            <LineChart fx:id="energyChart" title="Energy Flow"
+                       createSymbols="false" animated="false"
+                       legendVisible="true" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <NumberAxis fx:id="energyXAxis" label="Ticks" autoRanging="false"
+                                lowerBound="0" upperBound="100" tickUnit="20"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Total Energy" autoRanging="true"/>
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </right>
+</BorderPane>
